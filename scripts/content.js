@@ -119,41 +119,111 @@
       Number(s.opacity) !== 0;
   }
 
-  function findInput() {
-    const candidates = [...document.querySelectorAll(INPUT_SELECTOR)]
-      .filter(el => visible(el) && !el.closest(`#${BADGE_ID}`));
+  function findChatGPTComposerShell(input) {
+    if (!(input instanceof HTMLElement)) return null;
 
-    // Prefer a visible editor in the lower portion of the viewport.
+    // 必须是 ChatGPT 当前的真实聊天输入框
+    const isChatGPTInput = input.matches(
+      'div.ProseMirror[contenteditable="true"][data-composer-markdown]'
+    );
+
+    if (!isChatGPTInput) return null;
+
+    // 向上寻找真正的 Composer 主体
+    const shell = input.closest('[data-composer-body]');
+
+    if (!shell) return null;
+
+    const rect = shell.getBoundingClientRect();
+
+    // 基本有效性检查
+    if (
+      rect.width < 280 ||
+      rect.height < 35 ||
+      rect.width > window.innerWidth ||
+      rect.bottom < 0 ||
+      rect.top > window.innerHeight
+    ) {
+      return null;
+    }
+
+    return shell;
+  }
+
+  function findInput() {
+
+    // ChatGPT 使用专属识别规则
+    if (platform === "chatgpt") {
+
+      const selectors = [
+        // ChatGPT 当前使用的 ProseMirror 输入框
+        'div.ProseMirror[contenteditable="true"][data-composer-markdown]',
+
+        // 兼容其他 ChatGPT 输入框版本
+        '#prompt-textarea',
+        '[data-testid="prompt-textarea"]',
+        '[data-testid="composer"] textarea',
+        '[data-testid="composer"] [contenteditable="true"]',
+        '[data-testid*="composer"] [contenteditable="true"]',
+        '[data-testid="composer"] [role="textbox"]',
+        '[data-testid*="composer"] [role="textbox"]'
+      ];
+
+      const candidates = [
+        ...document.querySelectorAll(selectors.join(","))
+      ].filter(el =>
+        visible(el) &&
+        !el.closest(`#${BADGE_ID}, #${MASCOT_ID}, #${BRAND_ID}`) &&
+        findChatGPTComposerShell(el)
+      );
+
+      candidates.sort((a, b) => {
+        const ra = findChatGPTComposerShell(a).getBoundingClientRect();
+        const rb = findChatGPTComposerShell(b).getBoundingClientRect();
+
+        return rb.bottom - ra.bottom;
+      });
+
+      return candidates[0] || null;
+    }
+
+    // 其他国产 AI 保留原来的识别逻辑
+    const candidates = [
+      ...document.querySelectorAll(INPUT_SELECTOR)
+    ].filter(el =>
+      visible(el) &&
+      !el.closest(`#${BADGE_ID}`)
+    );
+
     candidates.sort((a, b) => {
       const ra = a.getBoundingClientRect();
       const rb = b.getBoundingClientRect();
-      const score = r => r.width * Math.min(r.height, 140) + r.bottom * 0.18;
+
+      const score = r =>
+        r.width * Math.min(r.height, 140) + r.bottom * 0.18;
+
       return score(rb) - score(ra);
     });
+
     return candidates[0] || null;
   }
 
   function findComposerAnchor(input) {
-    // ChatGPT's composer is a low-profile horizontal bar that grows upward.
-    // Anchor to its form/composer shell rather than the inner contenteditable,
-    // so the badge follows the top edge as text wraps and the composer expands.
+
+    // ChatGPT：只允许定位到经过验证的 Composer
     if (platform === "chatgpt") {
-      const chatgptShell =
-        input.closest('form') ||
-        input.closest('[data-testid*="composer"]') ||
-        input.closest('section');
-      if (chatgptShell) {
-        const r = chatgptShell.getBoundingClientRect();
-        if (r.width >= 280 && r.height >= 35 && r.height <= 520) {
-          return chatgptShell;
-        }
-      }
+      return findChatGPTComposerShell(input);
     }
 
+    // 其他平台保持原有逻辑
     let node = input.parentElement;
     const candidates = [];
 
-    for (let depth = 0; node && node !== document.body && depth < 10; depth++, node = node.parentElement) {
+    for (
+      let depth = 0;
+      node && node !== document.body && depth < 10;
+      depth++, node = node.parentElement
+    ) {
       const rect = node.getBoundingClientRect();
       const style = getComputedStyle(node);
 
@@ -164,25 +234,37 @@
         rect.height <= 500 &&
         rect.width / rect.height > 1.2
       ) {
-        const buttons = node.querySelectorAll('button, [role="button"]').length;
+        const buttons = node.querySelectorAll(
+          'button, [role="button"]'
+        ).length;
+
         const hasBorder =
           parseFloat(style.borderTopWidth) > 0 ||
           parseFloat(style.borderBottomWidth) > 0;
+
         const hasRadius = parseFloat(style.borderRadius) >= 8;
         const hasShadow = style.boxShadow !== "none";
 
         let score = 0;
+
         if (buttons >= 2) score += 4;
         if (hasBorder) score += 3;
         if (hasRadius) score += 3;
         if (hasShadow) score += 2;
         if (rect.height >= 100) score += 2;
 
-        candidates.push({ element: node, score, area: rect.width * rect.height });
+        candidates.push({
+          element: node,
+          score,
+          area: rect.width * rect.height
+        });
       }
     }
 
-    candidates.sort((a, b) => b.score - a.score || b.area - a.area);
+    candidates.sort(
+      (a, b) => b.score - a.score || b.area - a.area
+    );
+
     return candidates[0]?.element || input.parentElement;
   }
 
@@ -260,7 +342,7 @@
 
     const rect = currentAnchor.getBoundingClientRect();
     if (rect.width < 100 || rect.height < 30 ||
-        rect.bottom < 0 || rect.top > window.innerHeight) {
+      rect.bottom < 0 || rect.top > window.innerHeight) {
       hideDecorations();
       return;
     }
