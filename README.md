@@ -1,14 +1,18 @@
 <div align="center">
 
+<img src="icons/icon-master-512.png" width="128" alt="AI Chatbox Companion icon">
+
 # AI Chatbox Companion
 
 ### Your AI, Always in Sight.
 
-A browser extension that helps you instantly recognize which AI platform you are using through customizable chatbox decorations, visual identities, and desktop mascots.
+**A little visual companion for people who use multiple AI platforms.**
 
-**DeepSeek · Doubao · Qwen · Yuanbao · ChatGPT**
+[English](#english) · [简体中文](#简体中文)
 
-[English](#english) | [简体中文](#简体中文)
+![Version](https://img.shields.io/badge/version-0.5.0-6C8CF5?style=for-the-badge)
+![Platform](https://img.shields.io/badge/platform-Chrome%20%7C%20Edge-4285F4?style=for-the-badge)
+![Status](https://img.shields.io/badge/status-personal%20open--source%20project-8B72C8?style=for-the-badge)
 
 </div>
 
@@ -16,133 +20,124 @@ A browser extension that helps you instantly recognize which AI platform you are
 
 ## English
 
-### Why this project?
+### Why AI Chatbox Companion?
 
-When using several AI websites at the same time, their chat interfaces can look very similar. Switching between multiple browser tabs or windows makes it easy to lose track of which AI platform you are currently talking to.
+When several AI websites are open at once, their chat interfaces can look surprisingly alike. It is easy to type a question into the wrong tab.
 
-AI Chatbox Companion adds a recognizable visual identity directly around the chat input area. Instead of looking around the page to find a logo or website name, you can identify the platform near the place where you type.
+**AI Chatbox Companion puts each platform's visual identity next to the place where you type.** With decorative typography, a desktop mascot and a platform icon in a thought bubble, you can recognize the AI you are talking to at a glance.
 
-The project is built as a lightweight browser extension and is intended for personal customization and experimentation.
+### At a glance
 
-### Features
+| Chatbox decoration | Desktop mascot | Personal positioning |
+|:--:|:--:|:--:|
+| Decorative platform lettering | Character beside the composer | Independent X/Y offsets per site |
 
-- **At-a-glance platform recognition** — distinguish supported AI websites through chatbox decorations.
-- **Custom typography** — customize decorative text, color, size, weight, and style.
-- **Desktop mascots** — display a character around the chat input area.
-- **Comic-style thought bubble** — show a platform-specific icon near the mascot.
-- **Independent positioning** — adjust mascot and thought-bubble positions separately for each platform.
-- **Per-platform settings** — configure each supported website independently.
-- **Local preferences** — appearance settings are stored using the browser's local extension storage.
+### Screenshots
+
+> These are screenshots of the actual extension UI. Add or replace them with your latest captures as the interface evolves.
+
+<div align="center">
+
+**Settings panel**
+
+<img src="assets/screenshots/settings.png" width="420" alt="AI Chatbox Companion settings panel">
+
+**Fine-tune mascot and thought-bubble positions**
+
+<img src="assets/screenshots/position-controls.png" width="420" alt="Position customization controls">
+
+**Decorative typography mode**
+
+<img src="assets/screenshots/typography.png" width="420" alt="Decorative typography customization">
+
+</div>
 
 ### Supported platforms
 
 | Platform | Website |
 |---|---|
-| DeepSeek | https://chat.deepseek.com/ |
-| Doubao | https://www.doubao.com/ |
-| Qwen | https://www.qianwen.com/ |
-| Yuanbao | https://yuanbao.tencent.com/ |
-| ChatGPT | https://chatgpt.com/ |
+| DeepSeek | [chat.deepseek.com](https://chat.deepseek.com/) |
+| Doubao | [doubao.com](https://www.doubao.com/) |
+| Qwen | [qianwen.com](https://www.qianwen.com/) |
+| Yuanbao | [yuanbao.tencent.com](https://yuanbao.tencent.com/) |
+| ChatGPT | [chatgpt.com](https://chatgpt.com/) |
 
-Website layouts and domain patterns may change. Compatibility can therefore vary over time.
+Compatibility depends on each website's current page structure. Website updates may require selector or positioning adjustments.
 
-### Screenshots
+### Features
 
-> The screenshots below are project placeholders. Add your own screenshots of the real extension before publishing the repository. Do not use generated mockups as evidence of actual functionality.
-
-| Product overview | DeepSeek |
-|---|---|
-| `assets/screenshots/hero.png` | `assets/screenshots/deepseek.png` |
-
-| ChatGPT | Doubao / Qwen / Yuanbao |
-|---|---|
-| `assets/screenshots/chatgpt.png` | `assets/screenshots/other-platforms.png` |
-
-| Settings | Position customization |
-|---|---|
-| `assets/screenshots/settings.png` | `assets/screenshots/position-controls.png` |
-
-After adding the images, replace this section with Markdown image links, for example:
-
-```markdown
-![Product overview](assets/screenshots/hero.png)
-```
+- **At-a-glance recognition** — identify the active AI platform around the chat input.
+- **Decorative typography** — customize the platform text, color, size and style.
+- **Desktop mascots** — add a character beside the chat composer.
+- **Thought-bubble identity** — display a platform icon in a comic-style bubble.
+- **Per-platform positioning** — adjust mascot and bubble size and X/Y offsets independently for each website.
+- **Local preferences** — save appearance settings in the browser's extension storage.
 
 ### Download
 
-1. Open the repository's **Releases** page.
-2. Download the latest `AI-Chatbox-Companion-vX.Y.Z.zip` package.
-3. Extract the ZIP file to a folder on your computer.
+1. Open the repository's [Releases](../../releases) page.
+2. Download the latest `AI-Chatbox-Companion-*.zip` package.
+3. Extract it to a folder on your computer.
 
-> The first public release will be attached to GitHub Releases after the project has been reviewed and tested.
+If no release package is available yet, use the **Code → Download ZIP** option or clone the repository.
 
-### Installation (Chrome / Chromium-based browsers)
+### Install on Chrome or Edge
 
-1. Extract the downloaded ZIP archive.
-2. Open `chrome://extensions/` in Chrome or the equivalent extensions page in your Chromium-based browser.
-3. Enable **Developer mode**.
+1. Extract the downloaded ZIP.
+2. Open `chrome://extensions/` in Chrome, or `edge://extensions/` in Microsoft Edge.
+3. Turn on **Developer mode**.
 4. Click **Load unpacked**.
-5. Select the extracted project folder — the selected folder must contain `manifest.json`.
-6. Open or refresh one of the supported AI websites.
+5. Select the extracted `AI-Chatbox-Companion` folder — the selected folder must contain `manifest.json`.
+6. Open or refresh a supported AI website.
 
-This is a developer-mode installation. The extension is not currently distributed through the Chrome Web Store. Developer-mode installations do not receive automatic updates from GitHub Releases; download and load a newer release manually when updating.
+This project is currently installed through browser developer mode and is not distributed through the Chrome Web Store. GitHub downloads do not update automatically; download and load a newer version manually.
 
-### Customization guide
+### Customize the mascot and bubble
 
-Open the extension popup and select the platform you want to configure.
+1. Click the extension icon in the browser toolbar.
+2. Select the AI platform you want to customize.
+3. Choose typography or desktop-mascot mode.
+4. Adjust the mascot's size and horizontal/vertical position.
+5. Adjust the thought bubble's icon size and horizontal/vertical position.
+6. Save the settings for that platform.
 
-- **Decoration mode:** choose decorative text or a desktop mascot.
-- **Mascot character:** select the available character.
-- **Mascot size:** change the character's displayed size.
-- **Mascot position:** adjust horizontal and vertical offsets.
-- **Thought-bubble icon:** enable or disable the bubble and adjust its icon size.
-- **Thought-bubble position:** adjust horizontal and vertical offsets independently from the mascot.
-- **Typography:** customize the decorative text, color, size, and style.
+**Position guide:** positive X moves right; negative X moves left. Positive Y moves down; negative Y moves up. Each platform has its own settings, so ChatGPT adjustments do not affect DeepSeek, Doubao, Qwen or Yuanbao.
 
-Position settings are independent for each platform. Positive horizontal offsets move an element to the right; negative values move it to the left. Positive vertical offsets move it down; negative values move it up.
+Different websites use different composer layouts. You may need to fine-tune each platform separately.
 
-The exact appearance depends on each website's current layout and may require individual adjustment.
+### Replace artwork
 
-### Replace mascot and platform artwork
+- Mascots: `assets/mascots/`
+- Platform marks: `assets/brands/`
+- Extension icons: `icons/`
+- README screenshots: `assets/screenshots/`
 
-- Mascot files are stored in `assets/mascots/`.
-- Platform icon files are stored in `assets/brands/`.
-- Extension toolbar icons are stored in `icons/`.
-- README screenshots belong in `assets/screenshots/`.
-
-Keep replacement files compatible with the paths and formats referenced by the extension. The current mascot assets use WebP and platform marks use SVG. If you change a filename or extension, update the corresponding references in `scripts/content.js` and `manifest.json` where applicable.
-
-For best results, use transparent artwork with tightly cropped content and avoid excessive empty margins.
+Keep filenames and formats consistent with the references in the source code. Mascots currently use WebP and platform marks use SVG. Use transparent artwork with minimal empty margins for the best alignment.
 
 ### Privacy and permissions
 
-The extension requests the `storage` permission to save appearance preferences. It declares access to the supported AI website domains so that its content script can add and position visual decorations on those pages.
+The extension uses browser extension storage for appearance preferences and runs its content script on the supported AI websites to place visual decorations. Review `manifest.json` for the requested permissions and host access.
 
-The extension is designed for visual customization. Before publishing, review the source code and verify its actual behavior and permissions. Do not enter sensitive information into third-party websites unless you trust those services. This project does not provide or operate the AI services themselves.
+The project is intended for interface customization; it does not provide AI services. Website content and account data remain subject to each AI provider's own terms and privacy policy.
 
 ### Known limitations
 
-- Website redesigns may change the DOM and break or shift decorations.
-- Different AI websites use different input-box layouts; positioning may need manual adjustment.
-- This release uses the current mascot artwork as a single image layer. Advanced foreground/background arm layering is not included.
-- The extension is tested manually; compatibility with every browser version or website variant is not guaranteed.
+- Website redesigns may change page elements and affect decoration placement.
+- Different input-box layouts may require manual positioning.
+- Current mascots are single-layer images; advanced arm-behind/arm-over-frame compositing is not included.
+- Compatibility is not guaranteed for every browser version or website variant.
 
 ### Roadmap
 
-- [ ] Add real product screenshots and usage demonstrations.
-- [ ] Improve compatibility monitoring for website layout changes.
-- [ ] Add a visual drag-and-drop positioning editor.
-- [ ] Support user-imported mascot and platform icon assets.
-- [ ] Explore additional AI chat platforms.
+- [ ] Add more real-world platform screenshots.
+- [ ] Build a visual drag-and-drop positioning editor.
+- [ ] Support importing custom mascot and platform artwork.
+- [ ] Improve resilience to AI website layout changes.
+- [ ] Explore support for additional AI platforms.
 
 ### Feedback and contributions
 
-Bug reports, feature ideas, and pull requests are welcome. When reporting an issue, include:
-
-- Browser name and version.
-- AI platform and page URL (remove private conversation identifiers if present).
-- A screenshot showing the issue, with personal information hidden.
-- Steps to reproduce the problem.
+Bug reports and feature suggestions are welcome. Please include your browser version, the affected AI platform, reproduction steps and a screenshot with personal information hidden.
 
 ### Author
 
@@ -150,29 +145,43 @@ Bug reports, feature ideas, and pull requests are welcome. When reporting an iss
 
 ### License
 
-No open-source license has been selected for this repository yet. Until a license is added, the source code is publicly viewable but reuse, redistribution, and modification are not automatically granted. A license will be added before the first public release.
+A license has not yet been added. Until a license is included in the repository, public visibility should not be interpreted as permission to reuse, modify or redistribute the code. A license will be selected before the first formal release.
 
 ---
 
 ## 简体中文
 
-### 项目介绍
+### 为什么做这个项目？
 
-同时使用多个 AI 网站时，不同产品的聊天界面往往非常相似。当我们在多个浏览器标签页或窗口之间切换时，很容易忘记当前正在使用哪个 AI。
+当我们同时打开多个 AI 网站时，它们的聊天界面往往很相似。在多个标签页或窗口之间切换，很容易把问题输入到错误的 AI 对话框。
 
-AI Chatbox Companion 希望解决这个小而真实的问题：通过对话框附近的视觉装饰，让用户在输入内容时就能快速识别当前 AI 平台，而不必再移动视线去寻找网页左上角的产品名称或 Logo。
+**AI Chatbox Companion 希望把 AI 的身份标识放到你正在打字的位置旁边。** 通过艺术字、电子桌宠和思考气泡中的平台图标，让你不用特意寻找网页左上角的产品名称，也能快速确认当前使用的是哪个 AI。
 
-这是一个轻量级浏览器扩展项目，主要用于个性化定制和技术实践。
+### 功能一览
 
-### 主要功能
+| 对话框艺术字 | 电子桌宠 | 独立位置调整 |
+|:--:|:--:|:--:|
+| 平台文字装饰 | 输入框旁的角色形象 | 各平台分别调整 X/Y 位置 |
 
-- **快速识别 AI 平台：** 通过输入框附近的装饰区分不同 AI 网站。
-- **艺术字装饰：** 自定义文字、颜色、大小、粗细和样式。
-- **电子桌宠：** 在对话输入区域附近显示角色形象。
-- **漫画思考气泡：** 在桌宠附近展示当前平台的识别图标。
-- **独立位置调整：** 分别调整人物和思考气泡的位置。
-- **平台独立配置：** 每个平台可以单独设置装饰样式。
-- **本地保存设置：** 外观偏好通过浏览器扩展本地存储保存。
+### 产品截图
+
+> 以下展示插件设置界面的实际截图。后续可以用更新后的真实截图替换。
+
+<div align="center">
+
+**设置面板**
+
+<img src="assets/screenshots/settings.png" width="420" alt="插件设置面板">
+
+**人物与思考气泡位置调整**
+
+<img src="assets/screenshots/position-controls.png" width="420" alt="位置调整控件">
+
+**艺术字模式**
+
+<img src="assets/screenshots/typography.png" width="420" alt="艺术字设置">
+
+</div>
 
 ### 支持平台
 
@@ -182,98 +191,82 @@ AI Chatbox Companion 希望解决这个小而真实的问题：通过对话框�
 - 腾讯元宝（Yuanbao）
 - ChatGPT
 
-各平台网页布局可能发生变化，因此插件适配情况也可能随之变化。
+网页改版可能改变页面结构，因此适配效果也可能需要相应调整。
 
-### 产品截图
+### 主要功能
 
-正式发布前，请在 `assets/screenshots/` 中放入自己实际运行插件的截图：
-
-| 图片 | 建议内容 |
-|---|---|
-| `hero.png` | 产品主视觉，展示人物和对话框装饰 |
-| `deepseek.png` | DeepSeek 实际效果 |
-| `chatgpt.png` | ChatGPT 实际效果 |
-| `other-platforms.png` | 豆包、千问或元宝效果 |
-| `settings.png` | 插件设置界面 |
-| `position-controls.png` | 人物与气泡位置调整界面 |
-
-请使用真实产品截图，不要使用 AI 生成的界面图冒充实际运行效果。上传前注意隐藏聊天内容、账号信息和其他个人隐私。
+- **快速识别 AI：** 在对话输入框附近显示平台视觉标识。
+- **艺术字装饰：** 自定义平台文字、颜色、大小和样式。
+- **电子桌宠：** 在输入框附近显示人物形象。
+- **漫画思考气泡：** 在气泡中显示对应 AI 平台的图标。
+- **独立位置调整：** 每个平台可以分别调整人物和气泡的大小、水平位置与垂直位置。
+- **本地保存：** 外观配置保存在浏览器扩展本地存储中。
 
 ### 下载方式
 
-1. 进入 GitHub 仓库的 **Releases** 页面。
-2. 下载最新版本的 ZIP 安装包。
-3. 将压缩包解压到电脑上的文件夹。
+1. 进入仓库的 [Releases](../../releases) 页面。
+2. 下载最新的 `AI-Chatbox-Companion-*.zip`。
+3. 解压到电脑上的文件夹。
 
-首次公开发布时，我们会在 GitHub Releases 中提供正式安装包。
+如果暂时没有 Release 安装包，可以使用 GitHub 的 **Code → Download ZIP** 下载源码。
 
-### 安装教程（Chrome / Chromium 内核浏览器）
+### Chrome / Edge 安装教程
 
-1. 解压下载的 ZIP 文件。
-2. 在 Chrome 地址栏打开 `chrome://extensions/`。
-3. 开启右上角的「开发者模式」。
+1. 解压下载的 ZIP。
+2. Chrome 打开 `chrome://extensions/`；Edge 打开 `edge://extensions/`。
+3. 开启「开发者模式」。
 4. 点击「加载已解压的扩展程序」。
-5. 选择解压后的项目文件夹，确保该文件夹内直接包含 `manifest.json`。
+5. 选择解压后的 `AI-Chatbox-Companion` 文件夹，确保其中直接包含 `manifest.json`。
 6. 打开或刷新支持的 AI 网站。
 
-目前采用开发者模式安装，尚未上架 Chrome Web Store。通过 GitHub 下载的版本不会自动更新，更新时需要手动下载新版本并重新加载。
+目前通过浏览器开发者模式安装，尚未上架 Chrome Web Store。GitHub 下载的版本不会自动更新，升级时需要手动下载并重新加载。
 
-### 自定义设置说明
+### 如何调整桌宠和气泡？
 
-点击浏览器工具栏中的插件图标，选择需要配置的平台。
+1. 点击浏览器工具栏中的插件图标。
+2. 选择需要调整的 AI 平台。
+3. 选择艺术字或电子桌宠模式。
+4. 调整人物大小、水平位置和垂直位置。
+5. 调整思考气泡的图标大小、水平位置和垂直位置。
+6. 保存当前平台设置。
 
-- **装饰类型：** 选择艺术字或电子桌宠。
-- **角色选择：** 选择可用的人物角色。
-- **桌宠大小：** 调整人物显示尺寸。
-- **人物位置：** 分别调整水平和垂直位置。
-- **思考气泡：** 开启或关闭气泡，并调整内部图标大小。
-- **气泡位置：** 独立调整气泡相对于人物的位置。
-- **艺术字：** 调整文字内容、颜色、大小和样式。
+**位置说明：** X 正数向右，X 负数向左；Y 正数向下，Y 负数向上。每个平台独立保存，调整 ChatGPT 不会影响 DeepSeek、豆包、千问或元宝。
 
-每个平台的位置设置相互独立。水平偏移为正数时向右移动，为负数时向左移动；垂直偏移为正数时向下移动，为负数时向上移动。
+由于各家网站输入框布局不同，建议逐个平台微调。
 
-由于各 AI 网站的输入框布局不同，建议针对每个平台分别调整。
+### 如何替换图片素材？
 
-### 图片素材替换
+- 桌宠：`assets/mascots/`
+- AI 平台图标：`assets/brands/`
+- 插件图标：`icons/`
+- README 截图：`assets/screenshots/`
 
-- 桌宠图片：`assets/mascots/`
-- 平台图标：`assets/brands/`
-- 插件工具栏图标：`icons/`
-- README 产品截图：`assets/screenshots/`
+替换时请保持文件名和格式与代码引用一致。目前桌宠使用 WebP，平台图标使用 SVG。建议使用透明背景、主体裁剪紧凑的图片，避免画布留白过多。
 
-替换素材时，请保持文件路径、文件名和格式与代码引用一致。目前桌宠使用 WebP，平台标识使用 SVG。如果更改文件名或扩展名，需要同步修改 `scripts/content.js` 和必要的 `manifest.json` 资源声明。
+### 隐私与权限
 
-建议使用透明背景、主体裁剪紧凑的图片，避免画布留白过多。
+插件使用浏览器扩展本地存储保存外观偏好，并在支持的 AI 网站中运行内容脚本以添加视觉装饰。具体权限和网站访问范围请查看 `manifest.json`。
 
-### 隐私与权限说明
-
-插件申请 `storage` 权限，用于保存外观设置；同时声明支持的 AI 网站域名，以便在这些网页中运行内容脚本，添加和定位视觉装饰。
-
-本项目定位为网页视觉定制工具。正式发布前，请检查源代码和实际权限行为。插件本身不提供 AI 模型服务，也不替代各 AI 平台的隐私政策。
+本项目只用于网页界面美化，不提供 AI 服务。网页内容和账号数据仍受各 AI 平台自身的服务条款及隐私政策约束。
 
 ### 已知限制
 
-- AI 网站改版可能导致网页元素定位失效或偏移。
-- 各平台输入框布局不同，可能需要手动调整人物和气泡位置。
-- 当前桌宠使用单张图片，尚未实现手臂穿越边框的复杂前后景分层。
-- 目前以人工测试为主，不保证兼容所有浏览器版本和网页变体。
+- AI 网站改版可能导致网页元素定位变化。
+- 不同输入框布局可能需要手动调整位置。
+- 当前桌宠使用单层图片，尚未实现手臂跨越边框的复杂前后景合成。
+- 不保证兼容所有浏览器版本和网站变体。
 
 ### 后续计划
 
-- [ ] 补充真实产品截图和使用演示。
-- [ ] 改进对网站布局变化的适配。
-- [ ] 增加可视化拖拽定位编辑器。
-- [ ] 支持用户导入桌宠和平台图标素材。
-- [ ] 探索更多 AI 对话平台。
+- [ ] 增加更多真实平台效果截图。
+- [ ] 开发可视化拖拽定位编辑器。
+- [ ] 支持导入自定义桌宠和平台图标。
+- [ ] 提高对 AI 网站布局变化的适应能力。
+- [ ] 探索支持更多 AI 平台。
 
 ### 反馈与贡献
 
-欢迎提交 Bug、功能建议和 Pull Request。反馈问题时，请尽量提供：
-
-- 浏览器名称和版本。
-- AI 平台名称及网页地址（注意删除私人会话标识）。
-- 隐藏个人信息后的问题截图。
-- 可以复现问题的操作步骤。
+欢迎提交 Bug 和功能建议。反馈时请提供浏览器版本、对应 AI 平台、复现步骤，以及隐藏个人信息后的截图。
 
 ### 作者
 
@@ -281,5 +274,4 @@ AI Chatbox Companion 希望解决这个小而真实的问题：通过对话框�
 
 ### 开源许可证
 
-目前尚未为本仓库选择开源许可证。在正式添加许可证之前，公开可见不等于允许他人自由复制、修改或分发代码。我们会在首次正式公开发布前确定并添加许可证。
-# AI-Chatbox-Companion
+目前仓库尚未添加许可证。在正式添加许可证之前，公开可见并不代表其他人自动获得复制、修改或分发代码的许可。首次正式发布前会确定并添加许可证。
