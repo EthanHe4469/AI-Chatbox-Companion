@@ -8,6 +8,10 @@
 
 让每一个 AI 对话框，都有自己的视觉标识。
 
+![Version](https://img.shields.io/badge/version-0.5.0-5277D8?style=flat-square)
+![Browser](https://img.shields.io/badge/browser-Chrome%20%7C%20Edge-4285F4?style=flat-square)
+![Platforms](https://img.shields.io/badge/AI%20platforms-5-8B72C8?style=flat-square)
+
 <img src="https://img.shields.io/badge/version-0.5.0-5277D8?style=flat-square" alt="Version 0.5.0">
 <img src="https://img.shields.io/badge/Chrome-Extension-4285F4?style=flat-square" alt="Chrome Extension">
 <img src="https://img.shields.io/badge/Edge-Supported-1683D8?style=flat-square" alt="Edge Supported">
@@ -18,26 +22,26 @@
 
 ## 🇨🇳 简体中文
 
-### 项目介绍
+### ✨ 项目介绍
 
 同时使用多个 AI 网站时，很容易忘记当前窗口属于哪个 AI。**AI Chatbox Companion** 通过艺术字、电子桌宠和平台图标装饰输入框，让你不用移动视线寻找网页 Logo，也能快速识别当前使用的 AI。
 
-### 产品展示
+### 🖼️ 产品展示
 
 <div align="center">
-  <img src="assets/screenshots/hero.png" width="100%" alt="AI Chatbox Companion 产品主视觉">
+  ![AI Chatbox Companion 产品主视觉](assets/screenshots/hero.png)
   <p><sub>让 AI 的身份标识出现在你正在输入的位置。</sub></p>
 </div>
 
 **ChatGPT 输入框适配**
 
-<img src="assets/screenshots/chatgpt.png" width="100%" alt="ChatGPT 效果">
+![ChatGPT 效果](assets/screenshots/chatgpt.png)
 
 **不同 AI 平台的视觉装饰**
 
-<img src="assets/screenshots/other-platforms.png" width="100%" alt="其他 AI 平台效果">
+![其他 AI 平台效果](assets/screenshots/other-platforms.png)
 
-### 主要功能
+### 🚀 主要功能
 
 - **艺术字装饰**：自定义平台名称、颜色、大小和样式。
 - **电子桌宠**：在输入框附近展示角色形象。
@@ -57,13 +61,13 @@
 
 **艺术字设置**
 
-<img src="assets/screenshots/typography.png" width="100%" alt="艺术字设置界面">
+![艺术字设置界面](assets/screenshots/typography.png)
 
-### 支持平台
+### 🌐 支持平台
 
 DeepSeek · 豆包 · 通义千问 · 腾讯元宝 · ChatGPT
 
-### 安装方式
+### 📦 安装方式
 
 1. 下载本仓库 ZIP 并解压。
 2. 打开 Chrome 的 `chrome://extensions/`，或 Edge 的 `edge://extensions/`。
@@ -73,13 +77,13 @@ DeepSeek · 豆包 · 通义千问 · 腾讯元宝 · ChatGPT
 
 目前通过开发者模式安装，尚未上架 Chrome Web Store。网页改版可能影响元素定位，部分平台需要手动调整桌宠和气泡位置。
 
-### 自定义与素材
+### 🎨 自定义与素材
 
 点击浏览器工具栏中的插件图标，选择平台并调整装饰类型、人物大小、气泡大小及位置。X 正数向右、负数向左；Y 正数向下、负数向上。
 
 素材目录：`assets/mascots/`（桌宠）、`assets/brands/`（平台图标）、`icons/`（插件图标）。
 
-### 作者与反馈
+### 💬 作者与反馈
 
 **作者：Ethanhe**
 
@@ -91,11 +95,11 @@ DeepSeek · 豆包 · 通义千问 · 腾讯元宝 · ChatGPT
 
 ## 🇬🇧 English
 
-### About
+### ✨ About
 
 When using several AI websites, it is easy to lose track of which platform you are chatting with. **AI Chatbox Companion** adds decorative typography, desktop mascots and platform icons around the chat input, helping you recognize your current AI at a glance.
 
-### Features
+### 🚀 Features
 
 - **Decorative typography** — customize platform labels, colors and styles.
 - **Desktop mascots** — display a character beside the chat input.
@@ -103,11 +107,11 @@ When using several AI websites, it is easy to lose track of which platform you a
 - **Independent positioning** — adjust mascot and bubble size and X/Y offsets.
 - **Per-platform settings** — configure each supported website separately.
 
-### Supported platforms
+### 🌐 Supported platforms
 
 DeepSeek · Doubao · Qwen · Yuanbao · ChatGPT
 
-### Installation
+### 📦 Installation
 
 1. Download and extract this repository.
 2. Open `chrome://extensions/` in Chrome or `edge://extensions/` in Edge.
@@ -117,13 +121,13 @@ DeepSeek · Doubao · Qwen · Yuanbao · ChatGPT
 
 The extension currently uses developer-mode installation and is not yet listed on the Chrome Web Store. Website updates may affect element positioning, so some manual adjustment may be needed.
 
-### Customization
+### 🎨 Customization
 
 Click the extension icon, choose a platform, and adjust its decoration, mascot, bubble and positions. Positive X moves right; negative X moves left. Positive Y moves down; negative Y moves up.
 
 Artwork locations: `assets/mascots/`, `assets/brands/` and `icons/`.
 
-### Author
+### 💬 Author
 
 **Ethanhe**
 
