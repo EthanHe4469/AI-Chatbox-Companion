@@ -28,10 +28,8 @@
 
 ### 🖼️ 产品展示
 
-<div align="center">
-  ![AI Chatbox Companion 产品主视觉](assets/screenshots/hero.png)
-  <p><sub>让 AI 的身份标识出现在你正在输入的位置。</sub></p>
-</div>
+![AI Chatbox Companion 产品主视觉](assets/screenshots/hero.png)
+
 
 **ChatGPT 输入框适配**
 
