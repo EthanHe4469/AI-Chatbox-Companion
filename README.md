@@ -50,9 +50,10 @@
   <br><sub>设置面板（缩略展示）</sub>
 </div>
 
-**位置调整**
-
-<img src="assets/screenshots/position-controls.png" width="100%" alt="位置调整界面">
+<div align="center">
+  <img src="assets/screenshots/position-controls.png" width="220" alt="位置调整界面">
+  <br><sub>位置调整（缩略展示）</sub>
+</div>
 
 **艺术字设置**
 
