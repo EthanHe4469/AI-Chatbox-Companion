@@ -25,22 +25,17 @@
 ### 产品展示
 
 <div align="center">
-  <img src="assets/screenshots/hero.png" width="520" alt="AI Chatbox Companion 产品主视觉">
+  <img src="assets/screenshots/hero.png" width="100%" alt="AI Chatbox Companion 产品主视觉">
   <p><sub>让 AI 的身份标识出现在你正在输入的位置。</sub></p>
 </div>
 
-<table>
-  <tr>
-    <td align="center" width="50%">
-      <img src="assets/screenshots/chatgpt.png" width="320" alt="ChatGPT 效果">
-      <br><sub>ChatGPT 输入框适配</sub>
-    </td>
-    <td align="center" width="50%">
-      <img src="assets/screenshots/other-platforms.png" width="320" alt="其他 AI 平台效果">
-      <br><sub>不同 AI 平台的视觉装饰</sub>
-    </td>
-  </tr>
-</table>
+**ChatGPT 输入框适配**
+
+<img src="assets/screenshots/chatgpt.png" width="100%" alt="ChatGPT 效果">
+
+**不同 AI 平台的视觉装饰**
+
+<img src="assets/screenshots/other-platforms.png" width="100%" alt="其他 AI 平台效果">
 
 ### 主要功能
 
@@ -51,23 +46,17 @@
 - **平台独立设置**：不同网站使用各自的装饰配置。
 
 <div align="center">
-  <table>
-    <tr>
-      <td align="center">
-        <img src="assets/screenshots/settings.png" width="180" alt="插件设置界面">
-        <br><sub>设置面板</sub>
-      </td>
-      <td align="center">
-        <img src="assets/screenshots/position-controls.png" width="180" alt="位置调整界面">
-        <br><sub>位置调整</sub>
-      </td>
-      <td align="center">
-        <img src="assets/screenshots/typography.png" width="180" alt="艺术字设置界面">
-        <br><sub>艺术字设置</sub>
-      </td>
-    </tr>
-  </table>
+  <img src="assets/screenshots/settings.png" width="220" alt="插件设置界面">
+  <br><sub>设置面板（缩略展示）</sub>
 </div>
+
+**位置调整**
+
+<img src="assets/screenshots/position-controls.png" width="100%" alt="位置调整界面">
+
+**艺术字设置**
+
+<img src="assets/screenshots/typography.png" width="100%" alt="艺术字设置界面">
 
 ### 支持平台
 
