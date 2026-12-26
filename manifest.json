@@ -1,0 +1,72 @@
+{
+  "manifest_version": 3,
+  "name": "AI Chatbox Companion",
+  "version": "0.5.0",
+  "description": "Recognize your current AI platform at a glance with customizable chatbox decorations and desktop mascots.",
+  "permissions": [
+    "storage"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "AI Chatbox Companion · Your AI, Always in Sight.",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "32": "icons/icon-32.png",
+      "48": "icons/icon-48.png",
+      "128": "icons/icon-128.png"
+    }
+  },
+  "host_permissions": [
+    "https://*.deepseek.com/*",
+    "https://*.doubao.com/*",
+    "https://*.qianwen.com/*",
+    "https://*.tongyi.com/*",
+    "https://yuanbao.tencent.com/*",
+    "https://chatgpt.com/*",
+    "https://chat.openai.com/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://*.deepseek.com/*",
+        "https://*.doubao.com/*",
+        "https://*.qianwen.com/*",
+        "https://*.tongyi.com/*",
+        "https://yuanbao.tencent.com/*",
+        "https://chatgpt.com/*",
+        "https://chat.openai.com/*"
+      ],
+      "js": [
+        "config/defaults.js",
+        "scripts/content.js"
+      ],
+      "css": [
+        "styles/content.css"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "assets/mascots/*.webp",
+        "assets/brands/*.svg"
+      ],
+      "matches": [
+        "https://*.deepseek.com/*",
+        "https://*.doubao.com/*",
+        "https://*.qianwen.com/*",
+        "https://*.tongyi.com/*",
+        "https://yuanbao.tencent.com/*",
+        "https://chatgpt.com/*",
+        "https://chat.openai.com/*"
+      ]
+    }
+  ],
+  "icons": {
+    "16": "icons/icon-16.png",
+    "32": "icons/icon-32.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  }
+}

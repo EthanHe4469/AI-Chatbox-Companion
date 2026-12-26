@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI Chatbox Companion</title>
+  <link rel="stylesheet" href="styles/popup.css">
+</head>
+<body>
+  <header class="header">
+    <div class="brand-mark"><img src="icons/icon-48.png" alt=""></div>
+    <div class="brand">
+      <strong>AI Chatbox Companion</strong>
+      <span>Your AI, Always in Sight.</span>
+    </div>
+    <span class="version">v0.5.0</span>
+  </header>
+
+  <nav class="tabs">
+    <button class="tab active" data-tab="platforms">平台与装饰</button>
+    <button class="tab" data-tab="settings">设置 / 关于</button>
+  </nav>
+
+  <main>
+    <section id="platformsPanel" class="panel active">
+      <div class="section-heading">
+        <div>
+          <h2>我的 AI 平台</h2>
+          <p>分别设置每个网站的输入框装饰</p>
+        </div>
+        <label class="global-switch">
+          <input type="checkbox" id="globalEnabled" checked>
+          <span>总开关</span>
+        </label>
+      </div>
+
+      <div id="platformList" class="platform-list"></div>
+
+      <section class="editor">
+        <div class="editor-heading">
+          <div>
+            <h3 id="editorTitle">DeepSeek</h3>
+            <p>装饰样式</p>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="platformEnabled">
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <label class="field">
+          <span>艺术字内容</span>
+          <input id="decorationText" type="text" maxlength="24" placeholder="输入显示文字">
+        </label>
+
+        <div class="preview-wrap">
+          <span class="field-title">实时预览</span>
+          <div class="preview">
+            <span id="previewText">DeepSeek</span>
+          </div>
+        </div>
+
+        <div class="row-fields">
+          <label class="field">
+            <span>字体颜色</span>
+            <input id="decorationColor" type="color" value="#4b75d8">
+          </label>
+          <label class="field">
+            <span>字体大小 <b id="fontSizeValue">18px</b></span>
+            <input id="decorationSize" type="range" min="12" max="32" value="18">
+          </label>
+        </div>
+
+        <div class="style-options">
+          <label><input id="italic" type="checkbox"> 斜体</label>
+          <label><input id="bold" type="checkbox" checked> 粗体</label>
+        </div>
+
+        <div class="mascot-settings">
+          <label class="field">
+            <span>装饰类型</span>
+            <select id="decorationMode">
+              <option value="text">艺术字</option>
+              <option value="mascot">电子桌宠</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>选择角色</span>
+            <select id="mascotCharacter">
+              <option value="male">Male · 男生</option>
+              <option value="female">Female · 女生</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>桌宠大小 <b id="mascotSizeValue">126px</b></span>
+            <input id="mascotSize" type="range" min="76" max="190" value="126">
+          </label>
+
+          <div class="position-card">
+            <div class="subheading"><strong>人物位置</strong><span>仅影响当前平台</span></div>
+            <label class="field">
+              <span>水平位置 <b id="mascotOffsetXValue">0px</b></span>
+              <input id="mascotOffsetX" type="range" min="-120" max="120" step="1" value="0">
+            </label>
+            <label class="field">
+              <span>垂直位置 <b id="mascotOffsetYValue">0px</b></span>
+              <input id="mascotOffsetY" type="range" min="-100" max="100" step="1" value="0">
+            </label>
+          </div>
+
+          <div class="brand-controls">
+
+            <label class="brand-toggle"><input id="brandEnabled" type="checkbox" checked> 显示 AI 思考气泡</label>
+            <label class="field">
+              <span>气泡内图标大小 <b id="brandSizeValue">28px</b></span>
+              <input id="brandSize" type="range" min="18" max="40" value="28">
+            </label>
+            <div class="position-card bubble-position">
+              <div class="subheading"><strong>思考气泡位置</strong><span>相对于人物</span></div>
+              <label class="field">
+                <span>水平位置 <b id="bubbleOffsetXValue">0px</b></span>
+                <input id="bubbleOffsetX" type="range" min="-120" max="120" step="1" value="0">
+              </label>
+              <label class="field">
+                <span>垂直位置 <b id="bubbleOffsetYValue">0px</b></span>
+                <input id="bubbleOffsetY" type="range" min="-120" max="80" step="1" value="0">
+              </label>
+            </div>
+            <div class="brand-preview" id="brandPreview">
+              <img id="brandPreviewIcon" src="assets/brands/deepseek.svg" alt="">
+              <strong id="brandPreviewName">DeepSeek</strong>
+              <span>漫画思考气泡预览</span>
+            </div>
+          </div>
+          <div class="mascot-preview">
+            <img id="mascotPreview" src="assets/mascots/male.webp" alt="桌宠预览">
+            <span>透明背景角色预览</span>
+          </div>
+        </div>
+
+        <button id="saveButton" class="primary">保存当前平台设置</button>
+        <p id="saveStatus" class="status" aria-live="polite"></p>
+      </section>
+    </section>
+
+    <section id="settingsPanel" class="panel">
+      <h2>设置</h2>
+      <div class="setting-card">
+        <strong>全局装饰</strong>
+        <p>关闭后，所有支持网站都暂时隐藏 AI Chatbox Companion 装饰，不会清除各平台的配置。</p>
+        <label class="switch">
+          <input type="checkbox" id="globalEnabledSettings" checked>
+          <span class="slider"></span>
+        </label>
+      </div>
+      <div class="setting-card">
+        <strong>恢复默认设置</strong>
+        <p>恢复五个平台的默认艺术字、桌宠和品牌标识设置。</p>
+        <button id="resetButton" class="secondary">恢复默认</button>
+      </div>
+      <h2 class="about-title">About the Project</h2>
+      <div class="setting-card">
+        <strong>AI Chatbox Companion v0.5.0</strong>
+        <p>Your AI, Always in Sight.</p>
+        <p>A browser extension that helps you recognize the AI platform you're using through customizable chatbox decorations and desktop mascots.</p>
+        <p>Supported platforms: DeepSeek, Doubao, Qwen, Yuanbao and ChatGPT.</p>
+        <p>Developer: Ethanhe</p>
+        <p class="muted">GitHub repository: add the repository URL after publication.</p>
+      </div>
+      <div class="footer">Made for people who use multiple AIs.</div>
+    </section>
+  </main>
+
+  <script src="config/defaults.js"></script>
+  <script src="scripts/popup.js"></script>
+</body>
+</html>

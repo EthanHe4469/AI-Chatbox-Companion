@@ -1,0 +1,8 @@
+/* AI Chatbox Companion mascot is positioned by content.js and never intercepts clicks. */
+#ai-skin-decoration { box-sizing: border-box; }
+#ai-skin-mascot {
+  display: none;
+  pointer-events: none !important;
+  user-select: none !important;
+  -webkit-user-drag: none;
+}
