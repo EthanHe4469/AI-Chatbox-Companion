@@ -13,12 +13,12 @@
       <strong>AI Chatbox Companion</strong>
       <span>Your AI, Always in Sight.</span>
     </div>
-    <span class="version">v0.5.0</span>
+    <span class="version">v0.5.1</span>
   </header>
 
   <nav class="tabs">
     <button class="tab active" data-tab="platforms">平台与装饰</button>
-    <button class="tab" data-tab="settings">设置 / 关于</button>
+    <button class="tab" data-tab="settings">设置</button>
   </nav>
 
   <main>
@@ -26,7 +26,7 @@
       <div class="section-heading">
         <div>
           <h2>我的 AI 平台</h2>
-          <p>分别设置每个网站的输入框装饰</p>
+          <p></p>
         </div>
         <label class="global-switch">
           <input type="checkbox" id="globalEnabled" checked>
@@ -48,8 +48,18 @@
           </label>
         </div>
 
+        <div class="mode-picker" role="group" aria-label="装饰类型">
+          <button type="button" class="mode-button" id="modeText" data-mode="text">艺术字</button>
+          <button type="button" class="mode-button" id="modeMascot" data-mode="mascot">电子桌宠</button>
+        </div>
+        <select id="decorationMode" class="visually-hidden" aria-hidden="true" tabindex="-1">
+          <option value="text">艺术字</option>
+          <option value="mascot">电子桌宠</option>
+        </select>
+
+        <div class="text-settings" id="textSettings">
         <label class="field">
-          <span>艺术字内容</span>
+          <span>文字</span>
           <input id="decorationText" type="text" maxlength="24" placeholder="输入显示文字">
         </label>
 
@@ -62,11 +72,11 @@
 
         <div class="row-fields">
           <label class="field">
-            <span>字体颜色</span>
+            <span>颜色</span>
             <input id="decorationColor" type="color" value="#4b75d8">
           </label>
           <label class="field">
-            <span>字体大小 <b id="fontSizeValue">18px</b></span>
+            <span>大小 <b id="fontSizeValue">18px</b></span>
             <input id="decorationSize" type="range" min="12" max="32" value="18">
           </label>
         </div>
@@ -76,20 +86,17 @@
           <label><input id="bold" type="checkbox" checked> 粗体</label>
         </div>
 
-        <div class="mascot-settings">
-          <label class="field">
-            <span>装饰类型</span>
-            <select id="decorationMode">
-              <option value="text">艺术字</option>
-              <option value="mascot">电子桌宠</option>
-            </select>
-          </label>
+        </div>
+
+        <div class="mascot-settings" id="mascotSettings">
           <label class="field">
             <span>选择角色</span>
-            <select id="mascotCharacter">
-              <option value="male">Male · 男生</option>
-              <option value="female">Female · 女生</option>
-            </select>
+            <div class="select-wrapper">
+              <select id="mascotCharacter">
+                <option value="male">Male · 男生</option>
+                <option value="female">Female · 女生</option>
+              </select>
+            </div>
           </label>
           <label class="field">
             <span>桌宠大小 <b id="mascotSizeValue">126px</b></span>
@@ -138,16 +145,26 @@
           </div>
         </div>
 
-        <button id="saveButton" class="primary">保存当前平台设置</button>
+        <button id="saveButton" class="primary">保存</button>
         <p id="saveStatus" class="status" aria-live="polite"></p>
       </section>
     </section>
 
     <section id="settingsPanel" class="panel">
       <h2>设置</h2>
+      <div class="setting-card theme-card">
+        <div>
+          <strong>外观</strong>
+          <p></p>
+        </div>
+        <div class="theme-switch" role="group" aria-label="界面主题">
+          <button type="button" class="theme-button" id="themeLight" data-theme="light" aria-label="浅色">☀</button>
+          <button type="button" class="theme-button" id="themeDark" data-theme="dark" aria-label="深色">☾</button>
+        </div>
+      </div>
       <div class="setting-card">
         <strong>全局装饰</strong>
-        <p>关闭后，所有支持网站都暂时隐藏 AI Chatbox Companion 装饰，不会清除各平台的配置。</p>
+        <p>关闭后暂时隐藏所有装饰</p>
         <label class="switch">
           <input type="checkbox" id="globalEnabledSettings" checked>
           <span class="slider"></span>
@@ -155,17 +172,17 @@
       </div>
       <div class="setting-card">
         <strong>恢复默认设置</strong>
-        <p>恢复五个平台的默认艺术字、桌宠和品牌标识设置。</p>
+        <p>恢复所有平台的默认设置</p>
         <button id="resetButton" class="secondary">恢复默认</button>
       </div>
       <h2 class="about-title">About the Project</h2>
       <div class="setting-card">
-        <strong>AI Chatbox Companion v0.5.0</strong>
+        <strong>AI Chatbox Companion <span class="about-version">v0.5.1</span></strong>
         <p>Your AI, Always in Sight.</p>
         <p>A browser extension that helps you recognize the AI platform you're using through customizable chatbox decorations and desktop mascots.</p>
         <p>Supported platforms: DeepSeek, Doubao, Qwen, Yuanbao and ChatGPT.</p>
         <p>Developer: Ethanhe</p>
-        <p class="muted">GitHub repository: add the repository URL after publication.</p>
+        <p><a class="repo-link" href="https://github.com/EthanHe4469/AI-Chatbox-Companion" target="_blank" rel="noreferrer">GitHub ↗</a></p>
       </div>
       <div class="footer">Made for people who use multiple AIs.</div>
     </section>

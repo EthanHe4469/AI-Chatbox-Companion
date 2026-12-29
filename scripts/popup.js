@@ -69,6 +69,7 @@ function loadEditor() {
   $("italic").checked = !!cfg.italic;
   $("bold").checked = Number(cfg.fontWeight) >= 700;
   $("decorationMode").value = cfg.mode || "text";
+  updateModeButtons();
   $("mascotCharacter").value = cfg.mascot || "male";
   $("mascotSize").value = cfg.mascotSize || 126;
   $("mascotSizeValue").textContent = `${$("mascotSize").value}px`;
@@ -90,6 +91,25 @@ function loadEditor() {
   updatePreview();
 }
 
+function updateModeButtons() {
+  const mode = $("decorationMode").value || "text";
+  $("modeText").classList.toggle("active", mode === "text");
+  $("modeMascot").classList.toggle("active", mode === "mascot");
+}
+
+function applyTheme(theme) {
+  const safeTheme = theme === "dark" ? "dark" : "light";
+  document.documentElement.dataset.theme = safeTheme;
+  $("themeLight").classList.toggle("active", safeTheme === "light");
+  $("themeDark").classList.toggle("active", safeTheme === "dark");
+}
+
+async function setTheme(theme) {
+  settings.uiTheme = theme;
+  applyTheme(theme);
+  await saveSettings();
+}
+
 function updatePreview() {
   const text = $("decorationText").value || META[selected].name;
   const color = $("decorationColor").value;
@@ -105,8 +125,8 @@ function updatePreview() {
   $("previewText").style.fontWeight = $("bold").checked ? "800" : "400";
   $("previewText").style.fontStyle = $("italic").checked ? "italic" : "normal";
   const mascotMode = $("decorationMode").value === "mascot";
-  $("previewText").parentElement.style.display = mascotMode ? "none" : "flex";
-  $("mascotPreview").parentElement.style.display = mascotMode ? "flex" : "none";
+  $("textSettings").style.display = mascotMode ? "none" : "block";
+  $("mascotSettings").style.display = mascotMode ? "block" : "none";
   $("mascotSizeValue").textContent = `${$("mascotSize").value}px`;
   $("mascotOffsetXValue").textContent = `${$("mascotOffsetX").value}px`;
   $("mascotOffsetYValue").textContent = `${$("mascotOffsetY").value}px`;
@@ -168,6 +188,19 @@ document.querySelectorAll(".tab").forEach(button => {
     updatePreview();
   });
 });
+$("modeText").addEventListener("click", () => {
+  $("decorationMode").value = "text";
+  updateModeButtons();
+  updatePreview();
+});
+$("modeMascot").addEventListener("click", () => {
+  $("decorationMode").value = "mascot";
+  updateModeButtons();
+  updatePreview();
+});
+$("themeLight").addEventListener("click", () => setTheme("light"));
+$("themeDark").addEventListener("click", () => setTheme("dark"));
+
 $("saveButton").addEventListener("click", saveEditor);
 $("globalEnabled").addEventListener("change", e => setGlobal(e.target.checked));
 $("globalEnabledSettings").addEventListener("change", e => setGlobal(e.target.checked));
@@ -190,5 +223,6 @@ chrome.storage.local.get("aiSkinSettings", result => {
   }
   $("globalEnabled").checked = settings.globalEnabled;
   $("globalEnabledSettings").checked = settings.globalEnabled;
+  applyTheme(settings.uiTheme || "light");
   render();
 });

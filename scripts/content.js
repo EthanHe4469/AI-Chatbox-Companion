@@ -394,10 +394,14 @@
         const icon = brand.querySelector("img");
         const label = brand.querySelector(".ai-skin-brand-label");
         const brandFile = `${platform}.svg`;
+
         if (brand.dataset.platform !== platform) {
-          icon.src = chrome.runtime.getURL(`assets/brands/${brandFile}`);
+          icon.src = chrome.runtime.getURL(
+            `assets/brands/${brandFile}`
+          );
           brand.dataset.platform = platform;
         }
+
         label.textContent = ({
           deepseek: "DeepSeek",
           doubao: "豆包",
