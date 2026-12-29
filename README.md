@@ -248,7 +248,7 @@ If you encounter an issue, please provide your browser version, the affected AI 
 
 **Ethanhe**
 
-Made with curiosity and a little creativity.
+Made with curiosity and a little creativity. Maintained by Eryx.
 
 ---
 
