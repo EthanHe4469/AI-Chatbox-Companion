@@ -33,14 +33,17 @@ function renderPlatformList() {
   for (const [key, meta] of Object.entries(META)) {
     const cfg = settings.platforms[key];
     const card = document.createElement("div");
-    card.className = `platform-card${selected === key ? " selected" : ""}`;
+    card.className = `platform-card${selected === key ? " selected" : ""}${settings.globalEnabled ? "" : " globally-disabled"}`;
     card.innerHTML = `
       <span class="platform-dot" style="background:${meta.color}"></span>
       <span class="platform-info">
         <strong>${meta.name}</strong>
         <small>${cfg.text || "未设置"}</small>
       </span>
-      <input type="checkbox" aria-label="启用${meta.name}" ${cfg.enabled ? "checked" : ""}>
+      <input type="checkbox"
+        aria-label="启用${meta.name}"
+        ${cfg.enabled ? "checked" : ""}
+        ${settings.globalEnabled ? "" : "disabled"}>
     `;
     card.addEventListener("click", event => {
       if (event.target.tagName !== "INPUT") {
@@ -62,6 +65,7 @@ function loadEditor() {
   const cfg = settings.platforms[selected];
   $("editorTitle").textContent = META[selected].name;
   $("platformEnabled").checked = cfg.enabled;
+  $("platformEnabled").disabled = !settings.globalEnabled;
   $("decorationText").value = cfg.text;
   $("decorationColor").value = cfg.color;
   $("decorationSize").value = cfg.fontSize;
@@ -116,7 +120,7 @@ function updatePreview() {
   const size = $("decorationSize").value;
   $("fontSizeValue").textContent = `${size}px`;
   $("previewText").textContent = text;
-   $("previewText").style.color = "#FFFFFF";
+  $("previewText").style.color = "#FFFFFF";
   $("previewText").style.background = color;
   $("previewText").style.padding = "3px 9px 4px";
   $("previewText").style.borderRadius = "7px 7px 2px 2px";
@@ -138,7 +142,9 @@ function updatePreview() {
 
 async function saveEditor() {
   const cfg = settings.platforms[selected];
-  cfg.enabled = $("platformEnabled").checked;
+  if (settings.globalEnabled) {
+    cfg.enabled = $("platformEnabled").checked;
+  }
   cfg.mode = $("decorationMode").value;
   cfg.mascot = $("mascotCharacter").value;
   cfg.mascotSize = Number($("mascotSize").value);
@@ -159,11 +165,19 @@ async function saveEditor() {
   setTimeout(() => $("saveStatus").textContent = "", 2200);
 }
 
-function setGlobal(value) {
+async function setGlobal(value) {
   settings.globalEnabled = value;
+
   $("globalEnabled").checked = value;
   $("globalEnabledSettings").checked = value;
-  saveSettings();
+
+  await saveSettings();
+
+  // 重新渲染平台列表
+  renderPlatformList();
+
+  // 更新当前平台编辑界面
+  loadEditor();
 }
 
 function render() {
